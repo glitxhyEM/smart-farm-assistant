@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agricultural Innovation Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- removed duplicate early script load -->
+  <!-- <script src="script.js"></script> -->
+</head>
+<body>
+  <!-- Onboarding Modal -->
+  <div id="onboarding-modal" class="modal">
+    <div class="modal-content">
+      <h2>Welcome to AgriAI!</h2>
+      <p>Let's get to know your farming preferences to provide personalized advice.</p>
+      <form id="onboarding-form">
+        <label for="experience-level">Your experience level:</label>
+        <select id="experience-level" required>
+          <option value="">Select one</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="experienced">Experienced</option>
+        </select>
+
+        <label for="gardening-space">Your gardening space:</label>
+        <select id="gardening-space" required>
+          <option value="">Select one</option>
+          <option value="balcony">Balcony/Pots</option>
+          <option value="small-garden">Small Garden (e.g., backyard)</option>
+          <option value="large-garden">Large Garden/Allotment</option>
+          <option value="farm">Farm</option>
+        </select>
+
+        <label for="climate-zone-pref">Your climate zone:</label>
+        <input type="text" id="climate-zone-pref" placeholder="e.g., tropical, temperate" required />
+
+        <label for="preferred-crops">Preferred crops (comma-separated):</label>
+        <input type="text" id="preferred-crops" placeholder="e.g., tomatoes, lettuce, herbs" />
+
+        <button type="submit" id="onboarding-submit">Start Farming!</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <h1 class="logo">🌿 AgriAI Assistant</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Crops</a></li>
+      <li><a href="#">Soil</a></li>
+      <li><a href="#">Weather</a></li>
+      <li><a href="#">Sustainability</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle">☀️</button>
+  </nav>
+
+  <!-- Landing Section -->
+  <section class="landing">
+    <h2>🌱 Smarter Farming with AI</h2>
+    <p>
+      Get real-time insights to improve crop yield, soil health, and sustainability.  
+      Bringing technology and nature together for a better future.
+    </p>
+  </section>
+
+  <!-- Chat Section -->
+  <section class="chat">
+    <div id="chat-window">
+      <div id="messages"></div>
+
+      <!-- typing indicator (hidden by default) -->
+      <div id="typing-indicator" class="message bot hidden">
+        AgriAI is typing…
+      </div>
+    </div>
+
+    <!-- quick-action shortcuts & clear button -->
+    <div id="quick-actions" class="quick-actions">
+      <button data-question="When should I plant tomatoes?">Best time to plant tomatoes</button>
+      <button data-question="How much should I water cucumbers?">Watering tips for cucumbers</button>
+      <button data-question="Tips to prevent aphids?">Aphid control tips</button>
+      <button data-question="What are common beginner mistakes?">Common Beginner Mistakes</button>
+      <button data-question="Easy-to-grow crops for beginners">Easy Crops for Beginners</button>
+      <button data-question="How to improve soil quality?">Improve Soil Quality</button>
+      <button data-question="What is companion planting?">Companion Planting</button>
+      <button data-question="How to start seeds indoors?">Starting Seeds Indoors</button>
+      <button id="clear-btn" class="clear">Clear Chat</button>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Ask about crops, soil, weather..." />
+      <button id="send-btn">Send</button>
+    </div>
+  </section>
+
+  <!-- Plant Care Calendar Section (Placeholder) -->
+  <section id="plant-care-calendar" class="hidden">
+    <h2>🌱 Plant Care Calendar & Tools</h2>
+    <div id="calendar-display">
+      <!-- Calendar content will be dynamically loaded here -->
+      <p>Your personalized plant care schedule will appear here!</p>
+    </div>
+
+    <!-- New: Growth Timeline Section -->
+    <div id="growth-timeline-section" class="feature-section">
+      <h3>📈 Growth Timeline</h3>
+      <p>Visualize the growth progress of your crops. Select a crop to see its timeline:</p>
+      <select id="crop-timeline-select">
+        <option value="">Select a crop</option>
+        <!-- Crop options will be dynamically loaded here -->
+      </select>
+      <div id="timeline-display">
+        <!-- Growth timeline visualization will appear here -->
+      </div>
+    </div>
+
+    <!-- New: Plant Health Monitor Section -->
+    <div id="plant-health-monitor-section" class="feature-section">
+      <h3>🌿 Plant Health Monitor</h3>
+      <p>Upload a leaf photo, and our AI will suggest possible issues like pests or deficiencies.</p>
+      <input type="file" id="leaf-photo-upload" accept="image/*">
+      <button id="analyze-leaf-btn">Analyze Photo</button>
+      <div id="health-analysis-results">
+        <!-- AI analysis results will appear here -->
+      </div>
+    </div>
+
+    <!-- New: Success Tracker Section -->
+    <div id="success-tracker-section" class="feature-section">
+      <h3>🏆 Success Tracker</h3>
+      <p>Log your gardening activities and celebrate your milestones!</p>
+      <div class="tracker-controls">
+        <input type="text" id="tracked-plant-name" placeholder="Plant Name">
+        <select id="tracker-action">
+          <option value="planted">Planted</option>
+          <option value="watered">Watered</option>
+          <option value="harvested">Harvested</option>
+        </select>
+        <button id="log-activity-btn">Log Activity</button>
+      </div>
+      <ul id="activity-log">
+        <!-- Logged activities will appear here -->
+      </ul>
+      <div id="milestone-celebrations">
+        <!-- Milestone celebrations will appear here -->
+      </div>
+    </div>
+
+    <!-- New: Season Wheel Section -->
+    <div id="season-wheel-section" class="feature-section">
+      <h3>☸️ Season Wheel</h3>
+      <p>Discover the best crops to plant each month/season in your region.</p>
+      <div id="season-wheel-display">
+        <!-- Circular chart will be dynamically loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Load the script after all HTML so the elements already exist -->
+  <script src="script.js"></script>
+</body>
+</html>
